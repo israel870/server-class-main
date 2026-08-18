@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const mongoose = require('mongoose');
+const cors = require('cors')
 const router = require('./routes/student.route');
 require('dotenv').config();
 
@@ -8,6 +9,7 @@ const port = process.env.PORT;
 const uri = process.env.MONGODB_URI;
 
 app.set('view engine', 'ejs');
+app.use(cors());
 
 
 mongoose.connect(uri)

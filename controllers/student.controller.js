@@ -36,7 +36,7 @@ const getStudent = async (req, res) => {
         // console.log('Fetching all students');
         const allStudents = await studentModel.find();
         console.log('Students fetched successfully:', allStudents);
-        res.status(200).json({ status: true, message: 'Students fetched successfully', data: allStudents });
+        res.status(200).json({ status: true, message: 'Students fetched successfully', allStudents: allStudents });
     }
     catch (err) {
         console.log('Error fetching students:', err);

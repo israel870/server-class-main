@@ -1,5 +1,5 @@
 const studentModel = require('../models/student.model');
-
+const bcrypt = require('bcryptjs');
 
 const getHomepage = (req, res) => {
     res.send('Hello World');
@@ -19,6 +19,10 @@ const postStudent = async (req, res) => {
     // res.send({status:201, message: payload})
 
     try {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(req.body.password, salt);
+        req.body.password = hashedPassword;
+
         const newStudent = new studentModel(req.body);
 
         const savedStudent = await newStudent.save();

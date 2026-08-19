@@ -12,6 +12,7 @@ app.set('view engine', 'ejs');
 app.use(cors());
 
 
+
 mongoose.connect(uri)
     .then(() => {
         console.log('We are in power, DB is a go');
